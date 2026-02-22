@@ -1,0 +1,150 @@
+{{#section "styles"}}
+<style>
+  body {
+    font-family: "Times New Roman", Times, serif;
+    background: #f3f3f3;
+    margin: 0;
+  }
+
+  .paper {
+    max-width: 900px;
+    margin: 24px auto;
+    background: #fff;
+    padding: 40px 52px;
+    border: 1px solid #e6e6e6;
+  }
+
+  .headerRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .profilePic {
+    width: 150px;
+    height: 190px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+  }
+
+  .name {
+    font-size: 44px;
+    font-weight: 800;
+  }
+
+  .title {
+    font-size: 18px;
+    color: #444;
+    margin-top: 4px;
+  }
+
+  .line {
+    height: 1px;
+    background: #ddd;
+    margin: 16px 0 18px;
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+    font-size: 14px;
+    color: #222;
+  }
+
+  .muted {
+    color: #666;
+  }
+
+  .sectionTitle {
+    font-size: 20px;
+    letter-spacing: 1px;
+    font-weight: 800;
+    margin-top: 22px;
+  }
+
+  .sectionRule {
+    height: 1px;
+    background: #ddd;
+    margin: 8px 0 14px;
+  }
+
+  .text {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .expItem {
+    margin: 10px 0 14px;
+  }
+
+  .expTitle {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .expMeta {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 6px;
+  }
+
+  .expBullets {
+    margin: 0 0 0 18px;
+    padding: 0;
+  }
+
+  .expBullets li {
+    margin: 6px 0;
+  }
+
+  ul {
+    margin: 8px 0 0 18px;
+  }
+</style>
+{{/section}}
+
+{{#if error404}}
+<div class="paper">
+  <h2>404 - Page Not Found</h2>
+  <p><a href="/">Go back</a></p>
+</div>
+{{else}}
+<div class="paper">
+
+  {{> header}}
+
+  {{> section title="SUMMARY"}}
+  <p class="text">{{summary}}</p>
+
+  {{> section title="EDUCATION"}}
+  <ul class="text">
+    {{#each education}}
+    <li><strong>{{school}}</strong> — {{degree}} ({{year}})</li>
+    {{/each}}
+  </ul>
+
+  {{> section title="EXPERIENCE"}}
+  {{#each experience}}
+  {{> expItem}}
+  {{/each}}
+
+  {{> section title="SKILLS"}}
+  <ul class="text">
+    <li><strong>Tools:</strong> {{tools}}</li>
+    <li><strong>Programming Languages:</strong> {{programmingLanguages}}</li>
+    <li><strong>Soft Skills:</strong> {{softSkills}}</li>
+  </ul>
+
+  {{> section title="LANGUAGE"}}
+  <ul class="text">
+    {{#each languages}}
+    <li>{{this}}</li>
+    {{/each}}
+  </ul>
+
+</div>
+{{/if}}

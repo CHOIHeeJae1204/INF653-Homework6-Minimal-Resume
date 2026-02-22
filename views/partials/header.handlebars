@@ -1,0 +1,20 @@
+<div class="headerRow">
+    <div>
+        <div class="name">{{name}}</div>
+        <div class="title">{{title}}</div>
+    </div>
+
+    <img class="profilePic" src="/img/Profile.jpg" alt="Profile photo">
+</div>
+
+<div class="line"></div>
+
+<div class="contact">
+    <div>✉️ <a href="mailto:{{contact.email}}">{{contact.email}}</a></div>
+    <div>📞 {{contact.phone}}</div>
+    <div>📍 {{contact.location}}</div>
+
+    {{#if contact.website}}
+    <div>🌐 <a href="{{contact.website}}">{{contact.website}}</a></div>
+    {{/if}}
+</div>
